@@ -59,6 +59,24 @@
               "expected_behavior": "Checks the handler against the skill's rules: raw-body HMAC with constant-time compare, POST and PUT, stored callback before verify, per-token lock, never un-paying an order.",
               "prompt": "Review my Paymento IPN handler for problems",
               "tools_triggered": "paymento-accept-payments skill"
+            },
+            {
+              "description": "Debug a payment stuck in WaitingToConfirm",
+              "prompt": "Why is my Paymento payment stuck as WaitingToConfirm?",
+              "tools_triggered": "paymento-accept-payments skill",
+              "expected_behavior": "Explains that orderStatus 3 means the transaction is seen but short of requiredConfirmations, that verify returning success false here is normal, and that the order should be fulfilled only on status 7 or 8 after a later callback or retry."
+            },
+            {
+              "description": "Add Paymento to a Python Flask backend",
+              "prompt": "Integrate Paymento crypto payments into my Flask app",
+              "tools_triggered": "paymento-accept-payments skill",
+              "expected_behavior": "Writes a server-side payment request that checks success, redirects to pay.paymento.io with the token, and adds an IPN route that reads the raw body with request.get_data(), checks the HMAC in constant time, stores the callback and verifies before fulfilling."
+            },
+            {
+              "description": "Fix a payment request that redirects with an empty token",
+              "prompt": "My Paymento checkout opens with no token, what is wrong?",
+              "tools_triggered": "paymento-accept-payments skill",
+              "expected_behavior": "Points out that refused payment requests return HTTP 200 with success false and a message, and adds a check on success and a non-empty body before redirecting."
             }
           ],
           "negative": [
@@ -69,6 +87,10 @@
             {
               "description": "Crypto price question",
               "prompt": "What is the current price of Bitcoin?"
+            },
+            {
+              "description": "General blockchain explainer",
+              "prompt": "Explain how proof of stake works"
             }
           ]
         },
